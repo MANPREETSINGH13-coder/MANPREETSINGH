@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manpreetsingh13-coder.github.io/MANPREETSINGH/sitemap.xml
