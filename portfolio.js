@@ -8,7 +8,6 @@
   const style = getComputedStyle(intro);
   const ready = style.getPropertyValue('--loader-ready').trim() === '1';
   const duration = parseFloat(style.getPropertyValue('--intro-duration')) * 1000;
-  const key = 'portfolio-intro-v6';
   let frame, deadline, returnFocus;
 
   // Intro portraits are selected in the markup, independently of gallery order.
@@ -69,13 +68,8 @@
   });
   reduced.addEventListener('change', syncMotion);
   syncMotion();
-  try {
-    const explicit = new URLSearchParams(location.search).has('intro');
-    if (explicit || (!location.hash && !sessionStorage.getItem(key))) {
-      start();
-      if (!intro.hidden) sessionStorage.setItem(key, 'seen');
-    }
-  } catch { stop(); }
+  // Start on every full page load, including browser refreshes and section URLs.
+  start();
   if (intro.hidden) root.classList.add('arrived');
 })();
 
