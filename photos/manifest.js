@@ -1,0 +1,21 @@
+window.portfolioPhotos = [
+  "photos/01-paytm-day.jpg",
+  "photos/02-devfest-group.jpg",
+  "photos/03-paytm-portrait.jpg",
+  "photos/04-devfest-stage.jpg",
+  "photos/05-devfest-portrait.jpg",
+  "photos/06-paytm-trophies.jpg",
+  "photos/07-devfest-selfie.jpg",
+  "photos/08-paytm-scrapbook.jpg",
+  "photos/09-paytm-laptops.jpg",
+  "photos/10-devfest-badge.jpg",
+  "photos/11-paytm-cafeteria.jpg",
+  "photos/12-devfest-highlights.jpg",
+  "photos/13-paytm-corridor.jpg",
+  "photos/14-paytm-session.jpg",
+  "photos/15-paytm-highlights.jpg",
+  "photos/16-paytm-visitor.jpg",
+  "photos/17-paytm-collage.jpg",
+  "photos/18-paytm-pass.jpg",
+  "photos/19-devfest-candid.jpg"
+];
