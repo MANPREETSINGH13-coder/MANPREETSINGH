@@ -16,6 +16,5 @@ window.portfolioPhotos = [
   "photos/15-paytm-highlights.jpg",
   "photos/16-paytm-visitor.jpg",
   "photos/17-paytm-collage.jpg",
-  "photos/18-paytm-pass.jpg",
-  "photos/19-devfest-candid.jpg"
+  "photos/18-paytm-pass.jpg"
 ];

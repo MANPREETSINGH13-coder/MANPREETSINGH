@@ -21,8 +21,7 @@
     'paytm-highlights': ['Paytm highlights', 'Paytm visit collage with the session, Christmas tree and trophy wall', .758],
     'paytm-visitor': ['Visitor badge', 'Paytm visitor badge in front of the meeting room', .6],
     'paytm-collage': ['Office visit', 'Paytm visit collage with a visitor pass and photos of the session', .758],
-    'paytm-pass': ['At the desk', 'Back of the Paytm visitor pass held above a laptop', .6],
-    'devfest-candid': ['In motion', 'Motion-blurred portrait of Manpreet in the DevFest hall', .5625]
+    'paytm-pass': ['At the desk', 'Back of the Paytm visitor pass held above a laptop', .6]
   };
   const gallery = document.querySelector('#moments');
   const links = document.querySelectorAll('a[href="#moments"]');
