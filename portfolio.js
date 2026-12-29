@@ -149,3 +149,39 @@
     });
   }
 })();
+
+(() => {
+  const cursor = document.querySelector('.custom-cursor');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  if (!cursor || !finePointer.matches) return;
+
+  const interactive = 'a, button, summary, [role="button"]';
+  let x = 0;
+  let y = 0;
+  let frame = 0;
+
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    x = event.clientX;
+    y = event.clientY;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      cursor.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+      cursor.classList.add('is-visible');
+      frame = 0;
+    });
+  }, { passive: true });
+
+  document.addEventListener('pointerover', event => {
+    const target = event.target.closest(interactive);
+    cursor.classList.toggle('is-hovering', Boolean(target));
+    cursor.classList.toggle('is-viewing', Boolean(target?.closest('.art, .filmstrip a, .contact-photo')));
+  });
+  document.addEventListener('pointerout', event => {
+    if (event.relatedTarget) return;
+    cursor.classList.remove('is-visible', 'is-hovering', 'is-viewing');
+  });
+  document.addEventListener('pointerdown', () => cursor.classList.add('is-pressed'));
+  window.addEventListener('pointerup', () => cursor.classList.remove('is-pressed'));
+  window.addEventListener('blur', () => cursor.classList.remove('is-visible', 'is-hovering', 'is-viewing', 'is-pressed'));
+})();

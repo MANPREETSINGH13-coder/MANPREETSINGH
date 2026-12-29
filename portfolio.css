@@ -82,6 +82,41 @@ img { max-width: 100%; display: block }
 .whatsapp-float svg path + path { stroke-width: .65 }
 .whatsapp-float:hover { transform: translateY(-3px) scale(1.04); background: #19bd58 }
 .whatsapp-float:focus-visible { outline-offset: 4px }
+.custom-cursor { display: none }
+@media (hover: hover) and (pointer: fine) {
+  body, body * { cursor: none !important }
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 120;
+    display: grid;
+    width: 12px;
+    height: 12px;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+    transition: opacity .18s ease;
+  }
+  .custom-cursor.is-visible { opacity: 1 }
+  .custom-cursor__ring {
+    position: absolute;
+    inset: -5px;
+    border: 1px solid #d7e5ff;
+    border-radius: 50%;
+    background: #87b8ff1c;
+    box-shadow: 0 0 16px #87b8ff42;
+    transition: inset .24s var(--ease),background-color .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease);
+  }
+  .custom-cursor__dot { width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #87b8ff }
+  .custom-cursor__label { position: relative; color: #fff; font: 700 8px/1 var(--mono); letter-spacing: .08em; opacity: 0; transform: scale(.75); transition: opacity .18s ease,transform .24s var(--ease) }
+  .custom-cursor.is-hovering .custom-cursor__ring { inset: -12px; border-color: var(--blue); background: #87b8ff24; box-shadow: 0 0 25px #87b8ff5c }
+  .custom-cursor.is-viewing .custom-cursor__ring { inset: -23px; background: #101724db; box-shadow: 0 0 32px #87b8ff55 }
+  .custom-cursor.is-viewing .custom-cursor__dot { opacity: 0 }
+  .custom-cursor.is-viewing .custom-cursor__label { opacity: 1; transform: scale(1) }
+  .custom-cursor.is-pressed .custom-cursor__ring { transform: scale(.88) }
+}
 
 .hero {
   --mx: 0; --my: 0;
